@@ -1,0 +1,11 @@
+services:
+  test-runner:
+    build: .
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - API_BASE_URL=${API_BASE_URL:-http://host.docker.internal:8000}
+      - CLIENT_KEY=${CLIENT_KEY}
+      - CLIENT_SECRET=${CLIENT_SECRET}
+      - WALLET_ID=${WALLET_ID}
+      - REVENUE_ID=${REVENUE_ID}
